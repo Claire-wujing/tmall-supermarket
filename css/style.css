@@ -1,0 +1,149 @@
+ /* 顶部导航 */
+ .top-nav {
+     background-color: #ffffff;
+     height: 32px;
+     line-height: 32px;
+     font-size: 12px;
+     border-bottom: 1px solid #ffffff;
+ }
+
+ .top-nav-container {
+     width: 1190px;
+     margin: 0 auto;
+     display: flex;
+     justify-content: space-between;
+ }
+
+ .top-nav-left,
+ .top-nav-right {
+     display: flex;
+ }
+
+ .top-nav a {
+     color: #494949;
+     text-decoration: none;
+     padding: 0 10px;
+     position: relative;
+ }
+
+ .top-nav a:hover {
+     color: #ee5a04;
+ }
+
+ .top-nav a+a:before {
+     content: "";
+     position: absolute;
+     left: 0;
+     top: 10px;
+     height: 12px;
+     width: 1px;
+     background: #ddd;
+ }
+
+
+ /* 我的淘宝下拉框样式 */
+ .dropdown {
+     position: relative;
+     display: inline-block;
+ }
+
+ .dropbtn {
+     /* 按钮样式 */
+     background-color: white;
+     color: #494949;
+ }
+
+ .dropbtn:hover {
+     color: #FF4400;
+     /* 悬停颜色变化 */
+ }
+
+ .dropdown-content {
+     /* 下拉菜单样式 */
+     display: none;
+     position: absolute;
+     background-color: white;
+     min-width: 120px;
+     box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.1);
+     /*阴影效果*/
+     z-index: 9999;
+     /* 显示在最上层 */
+     top: 100%;
+     left: 0;
+     border-radius: 8px;
+     border: 1px solid rgb(11, 213, 11);
+     overflow: hidden;
+     opacity: 0;
+     visibility: hidden;
+     transform: translateY(-10px);
+     transition: all 0.3s ease;
+ }
+
+ .dropdown:hover .dropdown-content,
+ /* 鼠标悬停时显示菜单 */
+ .dropdown-content:hover {
+     display: block;
+     opacity: 1;
+     visibility: visible;
+     transform: translateY(0);
+ }
+
+ /* 确保链接为相对定位，以便伪元素定位 */
+ .dropdown-content a {
+     position: relative;
+     z-index: 1;
+     /* 确保文字在伪元素之上 */
+     padding: 10px 16px;
+     text-decoration: none;
+     display: block;
+     font-size: 12px;
+ }
+
+ /* 添加椭圆背景 */
+ .dropdown-content a::after {
+     content: '';
+     position: absolute;
+     bottom: 10px;
+     /* 距离底部的距离 */
+     left: 50%;
+     transform: translateX(-50%) scale(0);
+     width: 80%;
+     /* 宽度小于容器，避免碰到左右边框 */
+     height: 35px;
+     /* 椭圆高度（可根据需要调整） */
+     background-color: #f1f1f1;
+     /* 浅灰色背景 */
+     border-radius: 999px;
+     /* 圆角最大化形成椭圆 */
+     z-index: -1;
+     /* 放在文字下方 */
+     transition: transform 0.3s ease;
+ }
+
+ /* 鼠标悬停时放大椭圆背景 */
+ .dropdown-content a:hover::after {
+     transform: translateX(-50%) scale(1);
+ }
+
+ .logo {
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+     align-items: center;
+     font-weight: bold;
+
+ }
+
+ .logo .title {
+     color: #05d91b;
+     font-size: 38px;
+     letter-spacing: 2px;
+ }
+
+ .logo .subtitle {
+     color: rgb(58, 60, 52);
+     font-size: 12px;
+     letter-spacing: 8px;
+     margin-left: 8px;
+ }
+

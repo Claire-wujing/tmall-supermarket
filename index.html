@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天猫超市 - 理想生活上天猫</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/script.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF4400',
+                        secondary: '#FFB800',
+                        dark: '#333333',
+                        light: '#F5F5F5',
+                        muted: '#999999',
+                    },
+                    fontFamily: {
+                        sans: ['PingFang SC', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.03);
+            }
+            .animate-fade-in {
+                animation: fadeIn 0.5s ease-in-out;
+            }
+            .animate-slide-up {
+                animation: slideUp 0.5s ease-out;
+            }
+            .animate-slide-down {
+                animation: slideDown 0.3s ease-out;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            @keyframes slideUp {
+                from { transform: translateY(20px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+            @keyframes slideDown {
+                from { transform: translateY(-10px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-[#ffffff] font-sans">
+    <!-- 顶部通知栏 -->
+    <div class="top-nav">
+        <div class="top-nav-container">
+            <div class="top-nav-left">
+                <a href="#"><i class="fa fa-paw mr-1"></i>喵，欢迎来天猫超市</a>
+                <a href="#">亲，请登录</a>
+                <a href="#">免费注册</a>
+            </div>
+            <div class="top-nav-right">
+                <a href="#">已买到的宝贝</a>
+                <div class="dropdown">
+                    <button class="dropbtn">我的淘宝<i class="fa fa-angle-down"></i></button>
+                    <div class="dropdown-content">
+                        <a href="#">我的足迹</a>
+                        <a href="#">我的卡券包</a>
+                    </div>
+                </div>
+                <a href="#"><i class="fa fa-shopping-cart mr-1"></i>购物车</a>
+                <div class="dropdown">
+                    <button class="dropbtn">收藏夹<i class="fa fa-angle-down"></i></button>
+                    <div class="dropdown-content">
+                        <a href="#">收藏的宝贝</a>
+                        <a href="#">收藏的店铺</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropbtn">商家支持<i class="fa fa-angle-down"></i></button>
+                    <div class="dropdown-content">
+                        <a href="#">已卖出的宝贝</a>
+                        <a href="#">商家中心</a>
+                        <a href="#">天猫规则</a>
+                        <a href="#">商家入驻</a>
+                    </div>
+                </div>
+                <a href="#">商家中心</a>
+                <a href="#">联系客服</a>
+            </div>
+        </div>
+    </div>
+    <!-- 导航栏 -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="logo">
+                    <div class="title">天猫超市</div>
+                    <div class="subtitle">送货上门还挺快</div>
+                </div>
+
+                <!-- 搜索框 -->
+                <div class="flex-1 max-w-xl mx-8">
+                    <div class="relative">
+                        <input type="text" placeholder="搜索商品" id="search-input"
+                            class="w-full py-2 pl-4 pr-10 rounded-full border border-green-500 focus:border-green-500 focus:ring-1 focus:ring-green-500 outline-none">
+                        <button
+                            class="absolute right-0 top-0 bottom-0 flex items-center justify-center px-4 text-primary rounded-r-full bg-green-500 text-white transition-colors duration-200"
+                            id="search-button">
+                            <i class="fa fa-search text-lg"></i>
+                        </button>
+                        <!-- 搜索提示 -->
+                        <div id="search-suggestions"
+                            class="hidden absolute top-full left-0 right-0 mt-1 bg-white rounded-lg shadow-lg border border-gray-200 z-50 animate-slide-down">
+                            <ul class="py-2">
+                                <li class="px-4 py-2 hover:bg-gray-50 cursor-pointer search-suggestion">
+                                    <span class="font-medium text-gray-600">牛奶</span>
+                                    <span class="text-gray-400 text-sm ml-2">100+ 结果</span>
+                                </li>
+                                <li class="px-4 py-2 hover:bg-gray-50 cursor-pointer search-suggestion">
+                                    <span class="font-medium text-gray-600">水果</span>
+                                    <span class="text-gray-400 text-sm ml-2">200+ 结果</span>
+                                </li>
+                                <li class="px-4 py-2 hover:bg-gray-50 cursor-pointer search-suggestion">
+                                    <span class="font-medium text-gray-600">零食</span>
+                                    <span class="text-gray-400 text-sm ml-2">300+ 结果</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- 热搜词 -->
+                    <div class="flex flex-wrap gap-x-3 gap-y-1 mt-1 text-xs text-gray-500">
+                        <a href="#" class="hover:text-primary">牛奶</a>
+                        <a href="#" class="hover:text-primary">水果</a>
+                        <a href="#" class="hover:text-primary">零食</a>
+                        <a href="#" class="hover:text-primary">饮料</a>
+                        <a href="#" class="hover:text-primary">粮油</a>
+                    </div>
+                </div>
+
+                <!-- 用户功能区 -->
+                <div class="flex items-center space-x-6">
+                    <a href="#" class="flex flex-col items-center text-gray-600 hover:text-primary transition-colors">
+                        <i class="fa fa-user-circle text-xl"></i>
+                        <span class="text-xs mt-1">登录</span>
+                    </a>
+                    <div class="relative" id="cart-container">
+                        <a href="#"
+                            class="flex flex-col items-center text-gray-600 hover:text-primary transition-colors">
+                            <i class="fa fa-shopping-cart text-xl"></i>
+                            <span class="text-xs mt-1">购物车</span>
+                            <span id="cart-count"
+                                class="absolute -top-1 -right-1 bg-primary text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">0</span>
+                        </a>
+                        <!-- 购物车下拉菜单 -->
+                        <div id="cart-dropdown"
+                            class="hidden absolute right-0 top-5 mt-2 w-80 bg-white rounded-lg shadow-xl border border-green-500 z-50 animate-slide-down">
+                            <div class="p-4 border-b border-gray-100">
+                                <h3 class="font-medium">购物车</h3>
+                            </div>
+                            <div id="cart-items" class="max-h-96 overflow-y-auto">
+                                <!-- 购物车为空时显示 -->
+                                <div id="empty-cart" class="p-8 text-center text-gray-500">
+                                    <i class="fa fa-shopping-cart text-4xl mb-3"></i>
+                                    <p>购物车还是空的</p>
+                                    <p class="text-sm mt-1">快去添加商品吧</p>
+                                </div>
+                                <!-- 购物车有商品时显示 -->
+                                <!-- 购物车商品会通过JS动态添加 -->
+                            </div>
+                            <div id="cart-summary" class="hidden p-4 border-t border-gray-100 bg-gray-50">
+                                <div class="flex justify-between mb-3">
+                                    <span class="text-gray-600">总计:</span>
+                                    <span class="font-bold text-green-500" id="cart-total">¥0.00</span>
+                                </div>
+                                <button
+                                    class="w-full bg-green-400 text-white py-2 rounded hover:bg-green-500 transition-colors">
+                                    结算
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="flex flex-col items-center text-gray-600 hover:text-primary transition-colors">
+                        <i class="fa fa-list-alt text-xl"></i>
+                        <span class="text-xs mt-1">我的订单</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 分类导航 -->
+        <div class="border-b border-gray-200">
+            <div class="container mx-auto px-4">
+                <nav class="flex items-center space-x-6 py-2 overflow-x-auto scrollbar-hide">
+                    <a href="#"
+                        class="font-medium text-primary border-b-2 border-primary px-1 py-2 whitespace-nowrap nav-link"
+                        data-target="home">超市首页</a>
+                    <a href="#"
+                        class="text-gray-700 hover:text-primary px-1 py-2 whitespace-nowrap transition-colors nav-link"
+                        data-target="fresh">生鲜果蔬</a>
+                    <a href="#"
+                        class="text-gray-700 hover:text-primary px-1 py-2 whitespace-nowrap transition-colors nav-link"
+                        data-target="snacks">休闲零食</a>
+                    <a href="#"
+                        class="text-gray-700 hover:text-primary px-1 py-2 whitespace-nowrap transition-colors nav-link"
+                        data-target="drinks">酒水饮料</a>
+                    <a href="#"
+                        class="text-gray-700 hover:text-primary px-1 py-2 whitespace-nowrap transition-colors nav-link"
+                        data-target="seasoning">粮油调味</a>
+                    <a href="#"
+                        class="text-gray-700 hover:text-primary px-1 py-2 whitespace-nowrap transition-colors nav-link"
+                        data-target="baby">母婴用品</a>
+                    <a href="#"
+                        class="text-gray-700 hover:text-primary px-1 py-2 whitespace-nowrap transition-colors nav-link"
+                        data-target="cleaning">家居清洁</a>
+                    <a href="#"
+                        class="text-gray-700 hover:text-primary px-1 py-2 whitespace-nowrap transition-colors nav-link"
+                        data-target="personal">个人护理</a>
+                    <a href="#"
+                        class="text-gray-700 hover:text-primary px-1 py-2 whitespace-nowrap transition-colors nav-link"
+                        data-target="imported">进口食品</a>
+                    <a href="#"
+                        class="text-gray-700 hover:text-primary px-1 py-2 whitespace-nowrap transition-colors nav-link"
+                        data-target="more">更多分类</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="container mx-auto px-4 py-6">
+        <!-- 轮播图和分类 -->
+        <div class="flex flex-col lg:flex-row gap-4 mb-8" id="home-section">
+            <!-- 左侧商品分类 -->
+            <div class="w-full lg:w-64 bg-gray-50 rounded-lg shadow-sm p-2 hidden lg:block">
+                <ul class="space-y-1">
+                    <li class="py-2 px-3 rounded hover:bg-gray-50 transition-colors group cursor-pointer">
+                        <a href="#" class="flex items-center text-gray-900 text-xl font-bold">
+                            <span>分类</span>
+                        </a>
+                    </li>
+                    <li class="py-2 px-3 rounded hover:bg-gray-50 transition-colors group cursor-pointer relative">
+                        <a href="#" class="flex items-center text-gray-700 group-hover:text-green-500">
+                            <i class="fa fa-birthday-cake w-6"></i>
+                            <span class="hover-trigger">果蔬海鲜</span>
+                            <i class="fa fa-angle-right ml-auto text-gray-400"></i>
+                        </a>
+                        <!-- 悬浮窗口（默认隐藏）-->
+                        <div
+                            class="tooltip absolute left-full top-0 mt-[-8px] w-56 bg-white shadow-lg rounded-lg border border-green-500 p-4 z-50 hidden group-hover:block animate-fade-in">
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="#" class="text-sm py-1 hover:text-green-500">新鲜水果</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">新鲜蔬菜</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">海鲜水产</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">肉禽蛋品</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="py-2 px-3 rounded hover:bg-gray-50 transition-colors group cursor-pointer relative">
+                        <a href="#" class="flex items-center text-gray-700 group-hover:text-green-500">
+                            <i class="fa fa-leaf w-6"></i>
+                            <span>休闲零食</span>
+                            <i class="fa fa-angle-right ml-auto text-gray-400"></i>
+                        </a>
+                        <!-- 悬浮窗口（默认隐藏）-->
+                        <div
+                            class="tooltip absolute left-full top-0 mt-[-8px] w-56 bg-white shadow-lg rounded-lg border border-green-500  p-4 z-50 hidden group-hover:block animate-fade-in">
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="#" class="text-sm py-1 hover:text-green-500">饼干糕点</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">坚果炒货</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">肉干蜜饯</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">糖果巧克力</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">膨化食品</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">进口零食</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="py-2 px-3 rounded hover:bg-gray-50 transition-colors group cursor-pointer relative">
+                        <a href="#" class="flex items-center text-gray-700 group-hover:text-green-500">
+                            <i class="fa fa-shopping-basket w-6"></i>
+                            <span>日用百货</span>
+                            <i class="fa fa-angle-right ml-auto text-gray-400"></i>
+                        </a>
+                        <!-- 悬浮窗口（默认隐藏）-->
+                        <div
+                            class="tooltip absolute left-full top-0 mt-[-8px] w-56 bg-white shadow-lg rounded-lg border border-green-500 p-4 z-50 hidden group-hover:block animate-fade-in">
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="#" class="text-sm py-1 hover:text-green-500">抽纸</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">洗衣液</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">驱虫驱蚊</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">家用摆件</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="py-2 px-3 rounded hover:bg-gray-50 transition-colors group cursor-pointer relative">
+                        <a href="#" class="flex items-center text-gray-700 group-hover:text-green-500">
+                            <i class="fa fa-bath w-6"></i>
+                            <span>个人护理</span>
+                            <i class="fa fa-angle-right ml-auto text-gray-400"></i>
+                        </a>
+                        <!-- 悬浮窗口（默认隐藏）-->
+                        <div
+                            class="tooltip absolute left-full top-0 mt-[-8px] w-56 bg-white shadow-lg rounded-lg border border-green-500 p-4 z-50 hidden group-hover:block animate-fade-in">
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="#" class="text-sm py-1 hover:text-green-500">洗发水</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">沐浴露</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">洗面奶</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">牙膏牙刷</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="py-2 px-3 rounded hover:bg-gray-50 transition-colors group cursor-pointer relative">
+                        <a href="#" class="flex items-center text-gray-700 group-hover:text-green-500">
+                            <i class="fa fa-home w-6"></i>
+                            <span>家居清洁</span>
+                            <i class="fa fa-angle-right ml-auto text-gray-400"></i>
+                        </a>
+                        <!-- 悬浮窗口（默认隐藏）-->
+                        <div
+                            class="tooltip absolute left-full top-0 mt-[-8px] w-56 bg-white shadow-lg rounded-lg border border-green-500 p-4 z-50 hidden group-hover:block animate-fade-in">
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="#" class="text-sm py-1 hover:text-green-500">衣物清洗</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">厨房去污</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">厕所清洁</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">客厅护理</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="py-2 px-3 rounded hover:bg-gray-50 transition-colors group cursor-pointer">
+                        <a href="#" class="flex items-center text-gray-700 group-hover:text-green-500">
+                            <i class="fa fa-child w-6"></i>
+                            <span>母婴用品</span>
+                            <i class="fa fa-angle-right ml-auto text-gray-400"></i>
+                        </a>
+                        <!-- 悬浮窗口（默认隐藏）-->
+                        <div
+                            class="tooltip absolute left-full top-0 mt-[-8px] w-56 bg-white shadow-lg rounded-lg border border-green-500 p-4 z-50 hidden group-hover:block animate-fade-in">
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="#" class="text-sm py-1 hover:text-green-500">婴儿奶粉</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">营养辅食</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">尿裤湿巾</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">洗护用品</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">玩具乐器</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">童鞋运动</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="py-2 px-3 rounded hover:bg-gray-50 transition-colors group cursor-pointer relative">
+                        <a href="#" class="flex items-center text-gray-700 group-hover:text-green-500">
+                            <i class="fa fa-medkit w-6"></i>
+                            <span>营养健康</span>
+                            <i class="fa fa-angle-right ml-auto text-gray-400"></i>
+                        </a>
+                        <!-- 悬浮窗口（默认隐藏）-->
+                        <div
+                            class="tooltip absolute left-full top-0 mt-[-8px] w-56 bg-white shadow-lg rounded-lg border border-green-500 p-4 z-50 hidden group-hover:block animate-fade-in">
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="#" class="text-sm py-1 hover:text-green-500">健康食品</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">保健品</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">运动器材</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">运动用品</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">健康工具</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">健康检测</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="py-2 px-3 rounded hover:bg-gray-50 transition-colors group cursor-pointer relative">
+                        <a href="#" class="flex items-center text-gray-700 group-hover:text-green-500">
+                            <i class="fa fa-female " aria-hidden="true"></i>
+                            <span>美妆</span>
+                            <i class="fa fa-angle-right ml-auto text-gray-400"></i>
+                        </a>
+                        <!-- 悬浮窗口（默认隐藏）-->
+                        <div
+                            class="tooltip absolute left-full top-0 mt-[-8px] w-56 bg-white shadow-lg rounded-lg border border-green-500 p-4 z-50 hidden group-hover:block animate-fade-in">
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="#" class="text-sm py-1 hover:text-green-500">彩妆</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">香水</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">护肤</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">彩妆工具</a>
+                                <a href="#" class="text-sm py-1 hover:text-green-500">卸妆</a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 中间轮播图 -->
+            <div class="flex-1 relative rounded-lg overflow-hidden shadow-sm">
+                <div id="carousel" class="relative h-64 md:h-80 lg:h-96">
+                    <div class="carousel-slides flex h-full transition-transform duration-500 ease-in-out"
+                        id="carousel-slides">
+                        <div class="carousel-slide min-w-full">
+                            <img src="img/lb1.jpg" alt="618促销活动" class="w-full h-full object-cover">
+                        </div>
+                        <div class="carousel-slide min-w-full">
+                            <img src="img/lb2.jpg" alt="夏季水果特惠" class="w-full h-full object-cover">
+                        </div>
+                        <div class="carousel-slide min-w-full">
+                            <img src="img/lb3.jpg" alt="乳制品促销" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+
+                    <!-- 轮播控制按钮 -->
+                    <button
+                        class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/50 hover:bg-white rounded-full flex items-center justify-center shadow-md transition-colors z-10"
+                        id="prev-slide">
+                        <i class="fa fa-angle-left text-xl text-gray-700"></i>
+                    </button>
+                    <button
+                        class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/50 hover:bg-white rounded-full flex items-center justify-center shadow-md transition-colors z-10"
+                        id="next-slide">
+                        <i class="fa fa-angle-right text-xl text-gray-700"></i>
+                    </button>
+
+                    <!-- 轮播指示器 -->
+                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2 z-10">
+                        <button
+                            class="w-3 h-3 rounded-full bg-white/70 hover:bg-primary transition-colors carousel-indicator active"
+                            data-index="0"></button>
+                        <button
+                            class="w-3 h-3 rounded-full bg-white/50 hover:bg-primary transition-colors carousel-indicator"
+                            data-index="1"></button>
+                        <button
+                            class="w-3 h-3 rounded-full bg-white/50 hover:bg-primary transition-colors carousel-indicator"
+                            data-index="2"></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧促销信息 -->
+            <div class="w-full lg:w-80 hidden lg:block">
+                <div class="bg-white rounded-lg shadow-sm p-4 h-full flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-medium text-lg">促销活动</h3>
+                        <a href="#" class="text-sm text-primary hover:underline">更多</a>
+                    </div>
+                    <div class="space-y-4 flex-1">
+                        <a href="#" class="block rounded-lg overflow-hidden hover-scale">
+                            <img src="img/dis1.jpg" alt="满减活动" class="w-full h-24 object-cover">
+                        </a>
+                        <a href="#" class="block rounded-lg overflow-hidden hover-scale">
+                            <img src="img/dis2.jpg" alt="限时折扣" class="w-full h-24 object-cover">
+                        </a>
+                        <a href="#" class="block rounded-lg overflow-hidden hover-scale">
+                            <img src="img/dis3.jpg" alt="新品上市" class="w-full h-24 object-cover">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 今日推荐 -->
+        <section class="mb-8" id="recommend-section">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold text-gray-800">今日推荐</h2>
+                <div class="flex space-x-2">
+                    <button class="category-btn px-4 py-2 rounded-full bg-primary text-white"
+                        data-category="all">全部</button>
+                    <button
+                        class="category-btn px-4 py-2 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors"
+                        data-category="fruit">水果</button>
+                    <button
+                        class="category-btn px-4 py-2 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors"
+                        data-category="drink">饮料</button>
+                    <button
+                        class="category-btn px-4 py-2 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors"
+                        data-category="snack">零食</button>
+                </div>
+            </div>
+
+            <!-- 商品网格 -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4" id="products-container">
+                <!-- 商品卡片1 -->
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden hover-scale"
+                    data-category="fruit">
+                    <div class="relative">
+                        <img src="img/strawberry.jpg" alt="新鲜草莓" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 left-2 bg-primary text-white text-xs px-2 py-1 rounded">限时特惠</span>
+                    </div>
+                    <div class="p-3">
+                        <h3 class="font-medium text-gray-800 line-clamp-2 h-10">新鲜草莓 500g</h3>
+                        <div class="flex items-center mt-1">
+                            <span class="text-green-500 font-bold">¥19.9</span>
+                            <span class="text-gray-400 text-sm line-through ml-2">¥29.9</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-xs text-gray-500">月销1000+</span>
+                            <button
+                                class="bg-green-500 hover:bg-green-400 text-white px-2 py-1 rounded text-sm transition-colors add-to-cart"
+                                data-id="1" data-name="新鲜草莓" data-price="19.9" data-img="img/strawberry.jpg">
+                                <i class="fa fa-shopping-cart mr-1"></i>加入购物车
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 商品卡片2 -->
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden hover-scale"
+                    data-category="drink">
+                    <div class="relative">
+                        <img src="img/soda.jpg" alt="碳酸饮料" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 left-2 bg-secondary text-white text-xs px-2 py-1 rounded">新品</span>
+                    </div>
+                    <div class="p-3">
+                        <h3 class="font-medium text-gray-800 line-clamp-2 h-10">碳酸饮料 500ml</h3>
+                        <div class="flex items-center mt-1">
+                            <span class="text-green-500 font-bold">¥5.9</span>
+                            <span class="text-gray-400 text-sm line-through ml-2">¥7.9</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-xs text-gray-500">月销500+</span>
+                            <button
+                                class="bg-green-500 hover:bg-green-400 text-white px-2 py-1 rounded text-sm transition-colors add-to-cart"
+                                data-id="2" data-name="碳酸饮料" data-price="5.9" data-img="img/soda.jpg">
+                                <i class="fa fa-shopping-cart mr-1"></i>加入购物车
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 商品卡片3 -->
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden hover-scale"
+                    data-category="snack">
+                    <div class="relative">
+                        <img src="img/potato.jpg" alt="薯片组合装" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 left-2 bg-red-500 text-white text-xs px-2 py-1 rounded">爆款</span>
+                    </div>
+                    <div class="p-3">
+                        <h3 class="font-medium text-gray-800 line-clamp-2 h-10">薯片组合装 6包</h3>
+                        <div class="flex items-center mt-1">
+                            <span class="text-green-500 font-bold">¥25.9</span>
+                            <span class="text-gray-400 text-sm line-through ml-2">¥35.9</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-xs text-gray-500">月销2000+</span>
+                            <button
+                                class="bg-green-500 hover:bg-green-400 text-white px-2 py-1 rounded text-sm transition-colors add-to-cart"
+                                data-id="3" data-name="薯片组合装" data-price="25.9" data-img="img/potato.jpg">
+                                <i class="fa fa-shopping-cart mr-1"></i>加入购物车
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 商品卡片4 -->
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden hover-scale"
+                    data-category="fruit">
+                    <div class="relative">
+                        <img src="img/banana.jpg" alt="进口香蕉" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-3">
+                        <h3 class="font-medium text-gray-800 line-clamp-2 h-10">进口香蕉 1kg</h3>
+                        <div class="flex items-center mt-1">
+                            <span class="text-green-500 font-bold">¥9.9</span>
+                            <span class="text-gray-400 text-sm line-through ml-2">¥12.9</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-xs text-gray-500">月销800+</span>
+                            <button
+                                class="bg-green-500 hover:bg-green-400 text-white px-2 py-1 rounded text-sm transition-colors add-to-cart"
+                                data-id="4" data-name="进口香蕉" data-price="9.9" data-img="img/banana.jpg">
+                                <i class="fa fa-shopping-cart mr-1"></i>加入购物车
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 商品卡片5 -->
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden hover-scale"
+                    data-category="drink">
+                    <div class="relative">
+                        <img src="img/juice.jpg" alt="果汁饮料" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-3">
+                        <h3 class="font-medium text-gray-800 line-clamp-2 h-10">果汁饮料 1L</h3>
+                        <div class="flex items-center mt-1">
+                            <span class="text-green-500 font-bold">¥8.9</span>
+                            <span class="text-gray-400 text-sm line-through ml-2">¥10.9</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-xs text-gray-500">月销600+</span>
+                            <button
+                                class="bg-green-500 hover:bg-green-400 text-white px-2 py-1 rounded text-sm transition-colors add-to-cart"
+                                data-id="5" data-name="果汁饮料" data-price="8.9" data-img="img/juice.jpg">
+                                <i class="fa fa-shopping-cart mr-1"></i>加入购物车
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 商品卡片6 -->
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden hover-scale"
+                    data-category="snack">
+                    <div class="relative">
+                        <img src="img/nut.jpg" alt="坚果礼盒" class="w-full h-48 object-cover">
+                        <span
+                            class="absolute top-2 left-2 bg-green-500 text-white text-xs px-2 py-1 rounded">健康食品</span>
+                    </div>
+                    <div class="p-3">
+                        <h3 class="font-medium text-gray-800 line-clamp-2 h-10">坚果礼盒 500g</h3>
+                        <div class="flex items-center mt-1">
+                            <span class="text-green-500 font-bold">¥49.9</span>
+                            <span class="text-gray-400 text-sm line-through ml-2">¥69.9</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-xs text-gray-500">月销300+</span>
+                            <button
+                                class="bg-green-500 hover:bg-green-400 text-white px-2 py-1 rounded text-sm transition-colors add-to-cart"
+                                data-id="6" data-name="坚果礼盒" data-price="49.9" data-img="img/nut.jpg">
+                                <i class="fa fa-shopping-cart mr-1"></i>加入购物车
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分类商品展示 -->
+        <section class="mb-8" id="category-section">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold text-gray-800">热门分类</h2>
+                <a href="#" class="text-primary hover:underline">查看更多</a>
+            </div>
+
+            <!-- 分类标签 -->
+            <div class="flex overflow-x-auto scrollbar-hide mb-4 space-x-2 pb-2">
+                <button class="category-tab px-4 py-2 rounded-full bg-primary text-white whitespace-nowrap"
+                    data-category="all">全部</button>
+                <button
+                    class="category-tab px-4 py-2 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors whitespace-nowrap"
+                    data-category="fruit">生鲜果蔬</button>
+                <button
+                    class="category-tab px-4 py-2 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors whitespace-nowrap"
+                    data-category="snack">休闲零食</button>
+                <button
+                    class="category-tab px-4 py-2 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors whitespace-nowrap"
+                    data-category="drink">酒水饮料</button>
+                <button
+                    class="category-tab px-4 py-2 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors whitespace-nowrap"
+                    data-category="grocery">粮油调味</button>
+                <button
+                    class="category-tab px-4 py-2 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors whitespace-nowrap"
+                    data-category="daily">日用百货</button>
+            </div>
+
+            <!-- 分类内容区 -->
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <div class="category-content" id="category-all">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+                        <!-- 子分类1 -->
+                        <div class="p-4 border-b md:border-b-0 md:border-r border-gray-100">
+                            <h3 class="font-medium text-lg mb-3">新鲜水果</h3>
+                            <div class="grid grid-cols-3 gap-2">
+                                <a href="#" class="flex flex-col items-center">
+                                    <img src="img/apple.jpg" alt="苹果" class="w-16 h-16 object-cover rounded-full">
+                                    <span class="text-sm mt-1">苹果</span>
+                                </a>
+                                <a href="#" class="flex flex-col items-center">
+                                    <img src="img/bana.jpg" alt="香蕉" class="w-16 h-16 object-cover rounded-full">
+                                    <span class="text-sm mt-1">香蕉</span>
+                                </a>
+                                <a href="#" class="flex flex-col items-center">
+                                    <img src="img/orange.jpg" alt="橙子" class="w-16 h-16 object-cover rounded-full">
+                                    <span class="text-sm mt-1">橙子</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 子分类2 -->
+                        <div class="p-4 border-b md:border-b-0 md:border-r border-gray-100">
+                            <h3 class="font-medium text-lg mb-3">休闲零食</h3>
+                            <div class="grid grid-cols-3 gap-2">
+                                <a href="#" class="flex flex-col items-center">
+                                    <img src="img/cake.jpg" alt="饼干" class="w-16 h-16 object-cover rounded-full">
+                                    <span class="text-sm mt-1">饼干</span>
+                                </a>
+                                <a href="#" class="flex flex-col items-center">
+                                    <img src="img/nu.jpg" alt="坚果" class="w-16 h-16 object-cover rounded-full">
+                                    <span class="text-sm mt-1">坚果</span>
+                                </a>
+                                <a href="#" class="flex flex-col items-center">
+                                    <img src="img/candy.jpg" alt="糖果" class="w-16 h-16 object-cover rounded-full">
+                                    <span class="text-sm mt-1">糖果</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 子分类3 -->
+                        <div class="p-4 border-b md:border-b-0 md:border-r border-gray-100">
+                            <h3 class="font-medium text-lg mb-3">酒水饮料</h3>
+                            <div class="grid grid-cols-3 gap-2">
+                                <a href="#" class="flex flex-col items-center">
+                                    <img src="img/coke.jpg" alt="碳酸饮料" class="w-16 h-16 object-cover rounded-full">
+                                    <span class="text-sm mt-1">碳酸饮料</span>
+                                </a>
+                                <a href="#" class="flex flex-col items-center">
+                                    <img src="img/juice1.jpg" alt="果汁" class="w-16 h-16 object-cover rounded-full">
+                                    <span class="text-sm mt-1">果汁</span>
+                                </a>
+                                <a href="#" class="flex flex-col items-center">
+                                    <img src="img/beer.jpg" alt="啤酒" class="w-16 h-16 object-cover rounded-full">
+                                    <span class="text-sm mt-1">啤酒</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 子分类4 -->
+                        <div class="p-4">
+                            <h3 class="font-medium text-lg mb-3">粮油调味</h3>
+                            <div class="grid grid-cols-3 gap-2">
+                                <a href="#" class="flex flex-col items-center">
+                                    <img src="img/oil.jpg" alt="食用油" class="w-16 h-16 object-cover rounded-full">
+                                    <span class="text-sm mt-1">食用油</span>
+                                </a>
+                                <a href="#" class="flex flex-col items-center">
+                                    <img src="img/rice.jpg" alt="大米" class="w-16 h-16 object-cover rounded-full">
+                                    <span class="text-sm mt-1">大米</span>
+                                </a>
+                                <a href="#" class="flex flex-col items-center">
+                                    <img src="img/tl.jpg" alt="调味品" class="w-16 h-16 object-cover rounded-full">
+                                    <span class="text-sm mt-1">调味品</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 生鲜果蔬区 -->
+        <section class="mb-8 hidden" id="fresh-section">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold text-gray-800">生鲜果蔬</h2>
+                <a href="#" class="text-primary hover:underline">查看更多</a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <!-- 生鲜果蔬商品卡片-->
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden hover-scale"
+                    data-category="fruit">
+                    <div class="relative">
+                        <img src="img/strawberry.jpg" alt="新鲜草莓" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 left-2 bg-primary text-white text-xs px-2 py-1 rounded">限时特惠</span>
+                    </div>
+                    <div class="p-3">
+                        <h3 class="font-medium text-gray-800 line-clamp-2 h-10">新鲜草莓 500g</h3>
+                        <div class="flex items-center mt-1">
+                            <span class="text-primary font-bold">¥19.9</span>
+                            <span class="text-gray-400 text-sm line-through ml-2">¥29.9</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-xs text-gray-500">月销1000+</span>
+                            <button
+                                class="bg-primary/10 hover:bg-primary/20 text-primary px-2 py-1 rounded text-sm transition-colors add-to-cart"
+                                data-id="7" data-name="新鲜草莓" data-price="19.9" data-img="img/strawberry.jpg">
+                                <i class="fa fa-shopping-cart mr-1"></i>加入购物车
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 更多生鲜果蔬商品卡片 -->
+            </div>
+        </section>
+
+        <!-- 休闲零食区 -->
+        <section class="mb-8 hidden" id="snacks-section">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold text-gray-800">休闲零食</h2>
+                <a href="#" class="text-primary hover:underline">查看更多</a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <!-- 休闲零食商品卡片 -->
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden hover-scale"
+                    data-category="fruit">
+                    <div class="relative">
+                        <img src="img/potato.jpg" alt="薯片组合装" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 left-2 bg-primary text-white text-xs px-2 py-1 rounded">爆款</span>
+                    </div>
+                    <div class="p-3">
+                        <h3 class="font-medium text-gray-800 line-clamp-2 h-10">薯片组合装 6包</h3>
+                        <div class="flex items-center mt-1">
+                            <span class="text-primary font-bold">¥25.9</span>
+                            <span class="text-gray-400 text-sm line-through ml-2">¥35.9</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-xs text-gray-500">月销2000+</span>
+                            <button
+                                class="bg-primary/10 hover:bg-primary/20 text-primary px-2 py-1 rounded text-sm transition-colors add-to-cart"
+                                data-id="7" data-name="薯片组合装" data-price="19.9" data-img="img/strawberry.jpg">
+                                <i class="fa fa-shopping-cart mr-1"></i>加入购物车
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 酒水饮料区域 -->
+        <section class="mb-8 hidden" id="drinks-section">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold text-gray-800">酒水饮料</h2>
+                <a href="#" class="text-primary hover:underline">查看更多</a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <!-- 酒水饮料卡片 -->
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden hover-scale"
+                    data-category="fruit">
+                    <div class="relative">
+                        <img src="img/soda.jpg" alt="碳酸饮料" class="w-full h-48 object-cover">
+                        <span class="absolute top-2 left-2 bg-primary text-white text-xs px-2 py-1 rounded">新品</span>
+                    </div>
+                    <div class="p-3">
+                        <h3 class="font-medium text-gray-800 line-clamp-2 h-10">碳酸饮料 500ml</h3>
+                        <div class="flex items-center mt-1">
+                            <span class="text-primary font-bold">¥5.9</span>
+                            <span class="text-gray-400 text-sm line-through ml-2">¥7.9</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-xs text-gray-500">月销500+</span>
+                            <button
+                                class="bg-primary/10 hover:bg-primary/20 text-primary px-2 py-1 rounded text-sm transition-colors add-to-cart"
+                                data-id="7" data-name="碳酸饮料" data-price="19.9" data-img="img/strawberry.jpg">
+                                <i class="fa fa-shopping-cart mr-1"></i>加入购物车
+                            </button>
+                        </div>
+                    </div>
+                </div>
+        </section>
+
+        <section class="mb-8 hidden" id="seasoning-section">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold text-gray-800">粮油调味</h2>
+                <a href="#" class="text-primary hover:underline">查看更多</a>
+            </div>
+        </section>
+
+        <section class="mb-8 hidden" id="baby-section">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold text-gray-800">母婴用品</h2>
+                <a href="#" class="text-primary hover:underline">查看更多</a>
+            </div>
+        </section>
+
+        <section class="mb-8 hidden" id="cleaning-section">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold text-gray-800">家居清洁</h2>
+                <a href="#" class="text-primary hover:underline">查看更多</a>
+            </div>
+        </section>
+
+        <section class="mb-8 hidden" id="personal-section">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold text-gray-800">个人护理</h2>
+                <a href="#" class="text-primary hover:underline">查看更多</a>
+            </div>
+        </section>
+
+        <section class="mb-8 hidden" id="imported-section">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold text-gray-800">进口食品</h2>
+                <a href="#" class="text-primary hover:underline">查看更多</a>
+            </div>
+        </section>
+
+        <section class="mb-8 hidden" id="more-section">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold text-gray-800">更多分类</h2>
+                <a href="#" class="text-primary hover:underline">查看更多</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-white border-t border-gray-200">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="font-medium text-lg mb-4">购物指南</h3>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="#" class="hover:text-primary">新用户指南</a></li>
+                        <li><a href="#" class="hover:text-primary">常见问题</a></li>
+                        <li><a href="#" class="hover:text-primary">支付方式</a></li>
+                        <li><a href="#" class="hover:text-primary">优惠券使用</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-medium text-lg mb-4">配送服务</h3>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="#" class="hover:text-primary">配送范围</a></li>
+                        <li><a href="#" class="hover:text-primary">配送时间</a></li>
+                        <li><a href="#" class="hover:text-primary">配送费用</a></li>
+                        <li><a href="#" class="hover:text-primary">配送查询</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-medium text-lg mb-4">售后服务</h3>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="#" class="hover:text-primary">退换货政策</a></li>
+                        <li><a href="#" class="hover:text-primary">退款说明</a></li>
+                        <li><a href="#" class="hover:text-primary">投诉与建议</a></li>
+                        <li><a href="#" class="hover:text-primary">联系客服</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-medium text-lg mb-4">关于我们</h3>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="#" class="hover:text-primary">公司介绍</a></li>
+                        <li><a href="#" class="hover:text-primary">加入我们</a></li>
+                        <li><a href="#" class="hover:text-primary">隐私政策</a></li>
+                        <li><a href="#" class="hover:text-primary">联系我们</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 mt-8 pt-8 text-center text-sm text-gray-500">
+                <p>© 2025 天猫超市 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top"
+        class="fixed bottom-6 right-6 bg-primary/80 hover:bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 opacity-0 invisible">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- 购物车添加动画 -->
+    <div id="cart-animation"
+        class="fixed w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white opacity-0 transition-all duration-500 z-50">
+        <i class="fa fa-shopping-cart"></i>
+    </div>
+
+    <script>
+        // 初始化购物车数据
+        let cart = [];
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function () {
+            // 导航栏滚动效果
+            window.addEventListener('scroll', function () {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shadow-md');
+                    navbar.classList.remove('shadow-sm');
+                } else {
+                    navbar.classList.remove('shadow-md');
+                    navbar.classList.add('shadow-sm');
+                }
+
+                // 返回顶部按钮显示/隐藏
+                const backToTop = document.getElementById('back-to-top');
+                if (window.scrollY > 300) {
+                    backToTop.classList.remove('opacity-0', 'invisible');
+                    backToTop.classList.add('opacity-100', 'visible');
+                } else {
+                    backToTop.classList.add('opacity-0', 'invisible');
+                    backToTop.classList.remove('opacity-100', 'visible');
+                }
+            });
+
+            // 返回顶部功能
+            document.getElementById('back-to-top').addEventListener('click', function () {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // 轮播图功能
+            const carouselSlides = document.getElementById('carousel-slides');
+            const carouselIndicators = document.querySelectorAll('.carousel-indicator');
+            let currentSlide = 0;
+            const slideCount = carouselIndicators.length;
+
+            function showSlide(index) {
+                carouselSlides.style.transform = `translateX(-${index * 100}%)`;
+
+                // 更新指示器状态
+                carouselIndicators.forEach((indicator, i) => {
+                    if (i === index) {
+                        indicator.classList.add('bg-white/70');
+                        indicator.classList.remove('bg-white/50');
+                    } else {
+                        indicator.classList.remove('bg-white/70');
+                        indicator.classList.add('bg-white/50');
+                    }
+                });
+
+                currentSlide = index;
+            }
+
+            // 轮播图自动播放
+            let slideInterval = setInterval(() => {
+                let nextSlide = (currentSlide + 1) % slideCount;
+                showSlide(nextSlide);
+            }, 5000);
+
+            // 轮播图指示器点击事件
+            carouselIndicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    clearInterval(slideInterval);
+                    showSlide(index);
+                    slideInterval = setInterval(() => {
+                        let nextSlide = (currentSlide + 1) % slideCount;
+                        showSlide(nextSlide);
+                    }, 5000);
+                });
+            });
+
+            // 轮播图左右按钮
+            document.getElementById('prev-slide').addEventListener('click', () => {
+                clearInterval(slideInterval);
+                let prevSlide = (currentSlide - 1 + slideCount) % slideCount;
+                showSlide(prevSlide);
+                slideInterval = setInterval(() => {
+                    let nextSlide = (currentSlide + 1) % slideCount;
+                    showSlide(nextSlide);
+                }, 5000);
+            });
+
+            document.getElementById('next-slide').addEventListener('click', () => {
+                clearInterval(slideInterval);
+                let nextSlide = (currentSlide + 1) % slideCount;
+                showSlide(nextSlide);
+                slideInterval = setInterval(() => {
+                    let nextSlide = (currentSlide + 1) % slideCount;
+                    showSlide(nextSlide);
+                }, 5000);
+            });
+
+            // 商品分类筛选
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const productCards = document.querySelectorAll('.product-card');
+
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // 更新按钮样式
+                    categoryBtns.forEach(b => {
+                        b.classList.remove('bg-primary', 'text-white');
+                        b.classList.add('bg-gray-200', 'text-gray-700');
+                    });
+                    btn.classList.remove('bg-gray-200', 'text-gray-700');
+                    btn.classList.add('bg-primary', 'text-white');
+
+                    // 筛选商品
+                    const category = btn.getAttribute('data-category');
+                    productCards.forEach(card => {
+                        if (category === 'all' || card.getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // 分类标签切换
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            const categoryContents = document.querySelectorAll('.category-content');
+
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // 更新标签样式
+                    categoryTabs.forEach(t => {
+                        t.classList.remove('bg-primary', 'text-white');
+                        t.classList.add('bg-gray-200', 'text-gray-700');
+                    });
+                    tab.classList.remove('bg-gray-200', 'text-gray-700');
+                    tab.classList.add('bg-primary', 'text-white');
+
+                    // 显示对应内容
+                    const category = tab.getAttribute('data-category');
+                    categoryContents.forEach(content => {
+                        if (content.id === `category-${category}`) {
+                            content.style.display = 'block';
+                        } else {
+                            content.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // 导航链接切换
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+
+                    // 更新导航样式
+                    navLinks.forEach(l => {
+                        l.classList.remove('text-primary', 'border-b-2', 'border-primary');
+                        l.classList.add('text-gray-700');
+                    });
+                    link.classList.remove('text-gray-700');
+                    link.classList.add('text-primary', 'border-b-2', 'border-primary');
+
+                    // 显示对应内容
+                    const target = link.getAttribute('data-target');
+                    const sections = document.querySelectorAll('main > section');
+
+                    sections.forEach(section => {
+                        if (section.id === `${target}-section`) {
+                            section.classList.remove('hidden');
+                        } else {
+                            section.classList.add('hidden');
+                        }
+                    });
+
+                    // 如果是首页，显示轮播图和分类
+                    const homeSection = document.getElementById('home-section');
+                    if (target === 'home') {
+                        homeSection.classList.remove('hidden');
+                    } else {
+                        homeSection.classList.add('hidden');
+                    }
+                });
+            });
+
+            // 搜索功能
+            const searchInput = document.getElementById('search-input');
+            const searchButton = document.getElementById('search-button');
+            const searchSuggestions = document.getElementById('search-suggestions');
+
+            searchInput.addEventListener('focus', () => {
+                searchSuggestions.classList.remove('hidden');
+            });
+
+            searchInput.addEventListener('blur', () => {
+                setTimeout(() => {
+                    searchSuggestions.classList.add('hidden');
+                }, 200);
+            });
+
+            document.querySelectorAll('.search-suggestion').forEach(suggestion => {
+                suggestion.addEventListener('click', () => {
+                    searchInput.value = suggestion.querySelector('span').textContent;
+                    searchSuggestions.classList.add('hidden');
+                    performSearch();
+                });
+            });
+
+            searchButton.addEventListener('click', performSearch);
+
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+
+            function performSearch() {
+                const searchTerm = searchInput.value.trim().toLowerCase();
+                if (searchTerm) {
+                    alert(`搜索商品: ${searchTerm}`);
+                    // 实际应用中这里应该是跳转到搜索结果页或执行搜索逻辑
+                }
+            }
+
+            // 购物车功能
+            const cartContainer = document.getElementById('cart-container');
+            const cartDropdown = document.getElementById('cart-dropdown');
+            const cartCount = document.getElementById('cart-count');
+            const cartItems = document.getElementById('cart-items');
+            const cartSummary = document.getElementById('cart-summary');
+            const cartTotal = document.getElementById('cart-total');
+            const emptyCart = document.getElementById('empty-cart');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            const cartAnimation = document.getElementById('cart-animation');
+
+            // 购物车下拉菜单显示/隐藏
+            cartContainer.addEventListener('mouseenter', () => {
+                cartDropdown.classList.remove('hidden');
+            });
+
+            cartContainer.addEventListener('mouseleave', () => {
+                cartDropdown.classList.add('hidden');
+            });
+
+            // 添加商品到购物车
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    // 获取商品信息
+                    const productId = this.getAttribute('data-id');
+                    const productName = this.getAttribute('data-name');
+                    const productPrice = parseFloat(this.getAttribute('data-price'));
+                    const productImg = this.getAttribute('data-img');
+
+                    // 添加到购物车
+                    addToCart(productId, productName, productPrice, productImg);
+
+                    // 显示添加动画
+                    showAddToCartAnimation(e);
+                });
+            });
+
+            // 添加商品到购物车的函数
+            function addToCart(productId, productName, productPrice, productImg) {
+                // 检查商品是否已在购物车中
+                const existingItem = cart.find(item => item.id === productId);
+
+                if (existingItem) {
+                    // 如果已存在，增加数量
+                    existingItem.quantity += 1;
+                } else {
+                    // 如果不存在，添加新商品
+                    cart.push({
+                        id: productId,
+                        name: productName,
+                        price: productPrice,
+                        image: productImg,
+                        quantity: 1
+                    });
+                }
+
+                // 更新购物车显示
+                updateCart();
+            }
+
+            // 更新购物车显示
+            function updateCart() {
+                // 更新购物车数量
+                const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartCount.textContent = totalQuantity;
+
+                // 更新购物车项目
+                if (cart.length === 0) {
+                    emptyCart.classList.remove('hidden');
+                    cartSummary.classList.add('hidden');
+                    cartItems.innerHTML = ''; // 清空商品列表
+                } else {
+                    emptyCart.classList.add('hidden');
+                    cartSummary.classList.remove('hidden');
+
+                    // 清空购物车项目
+                    cartItems.innerHTML = '';
+
+                    // 添加购物车项目
+                    cart.forEach(item => {
+                        const cartItem = document.createElement('div');
+                        cartItem.className = 'p-3 border-b border-gray-100 flex items-center';
+                        cartItem.innerHTML = `
+                <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-cover rounded">
+                <div class="ml-3 flex-1">
+                    <h4 class="text-sm font-medium">${item.name}</h4>
+                    <div class="flex items-center justify-between mt-1">
+                        <span class="text-primary font-bold">¥${item.price.toFixed(2)}</span>
+                        <div class="flex items-center">
+                            <button class="cart-qty-minus w-6 h-6 rounded border border-gray-300 flex items-center justify-center text-gray-600 hover:bg-gray-100" data-id="${item.id}">
+                                <i class="fa fa-minus text-xs"></i>
+                            </button>
+                            <span class="mx-2 text-sm">${item.quantity}</span>
+                            <button class="cart-qty-plus w-6 h-6 rounded border border-gray-300 flex items-center justify-center text-gray-600 hover:bg-gray-100" data-id="${item.id}">
+                                <i class="fa fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button class="cart-remove text-gray-400 hover:text-red-500 ml-2" data-id="${item.id}">
+                    <i class="fa fa-trash-o"></i>
+                </button>
+            `;
+                        cartItems.appendChild(cartItem);
+                    });
+
+                    // 计算总价
+                    const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                    cartTotal.textContent = `¥${totalPrice.toFixed(2)}`;
+
+                    // 添加购物车数量调整和删除事件
+                    document.querySelectorAll('.cart-qty-plus').forEach(button => {
+                        button.addEventListener('click', function () {
+                            const productId = this.getAttribute('data-id');
+                            const item = cart.find(item => item.id === productId);
+                            if (item) {
+                                item.quantity += 1;
+                                updateCart();
+                            }
+                        });
+                    });
+
+                    document.querySelectorAll('.cart-qty-minus').forEach(button => {
+                        button.addEventListener('click', function () {
+                            const productId = this.getAttribute('data-id');
+                            const itemIndex = cart.findIndex(item => item.id === productId);
+                            if (itemIndex !== -1) {
+                                if (cart[itemIndex].quantity > 1) {
+                                    cart[itemIndex].quantity -= 1;
+                                } else {
+                                    cart.splice(itemIndex, 1); // 删除商品
+                                }
+                                updateCart(); // 确保 DOM 正确更新
+                            }
+                        });
+                    });
+
+                    document.querySelectorAll('.cart-remove').forEach(button => {
+                        button.addEventListener('click', function () {
+                            const productId = this.getAttribute('data-id');
+                            const itemIndex = cart.findIndex(item => item.id === productId);
+                            if (itemIndex !== -1) {
+                                cart.splice(itemIndex, 1); // 删除商品
+                                updateCart(); // 确保 DOM 正确更新
+                            }
+                        });
+                    });
+                }
+            }
+            // 添加到购物车动画
+            function showAddToCartAnimation(e) {
+                const button = e.target.closest('.add-to-cart');
+                if (!button) return;
+
+                // 获取按钮位置
+                const buttonRect = button.getBoundingClientRect();
+
+                // 设置动画元素初始位置
+                cartAnimation.style.left = `${buttonRect.left + buttonRect.width / 2}px`;
+                cartAnimation.style.top = `${buttonRect.top + buttonRect.height / 2}px`;
+                cartAnimation.style.opacity = '1';
+                cartAnimation.style.transform = 'scale(1)';
+
+                // 获取购物车图标位置
+                const cartIcon = document.querySelector('#cart-container i');
+                const cartIconRect = cartIcon.getBoundingClientRect();
+
+                // 计算动画路径
+                const endX = cartIconRect.left + cartIconRect.width / 2;
+                const endY = cartIconRect.top + cartIconRect.height / 2;
+
+                // 执行动画
+                setTimeout(() => {
+                    cartAnimation.style.transition = 'all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)';
+                    cartAnimation.style.left = `${endX}px`;
+                    cartAnimation.style.top = `${endY}px`;
+                    cartAnimation.style.opacity = '0.5';
+                    cartAnimation.style.transform = 'scale(0.5)';
+                }, 10);
+
+                // 动画结束后重置
+                setTimeout(() => {
+                    cartAnimation.style.transition = 'none';
+                    cartAnimation.style.opacity = '0';
+
+                    // 购物车图标抖动动画
+                    cartIcon.classList.add('animate-bounce');
+                    setTimeout(() => {
+                        cartIcon.classList.remove('animate-bounce');
+                    }, 500);
+                }, 500);
+            }
+        });
+    </script>
+</body>
+
+</html>
